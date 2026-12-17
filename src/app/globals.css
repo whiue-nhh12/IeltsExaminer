@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #f6f5f0;
+  background-image: radial-gradient(rgba(17, 19, 24, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: #111318;
+  font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+button,
+a {
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+
+.bento-card {
+  background: #ffffff;
+  border: 2px solid #111318;
+  box-shadow: 4px 4px 0px #111318;
+}
+
+.bento-soft {
+  background: #ffffff;
+  border: 1.5px solid #e2e0d8;
+  box-shadow: 0 3px 0 #e2e0d8, 0 12px 28px -14px rgba(17, 19, 24, 0.1);
+}
+
+.bento-dark {
+  background: #111318;
+  border: 2px solid #111318;
+  box-shadow: 5px 5px 0px #ff4d2d;
+}
+
+.btn-primary {
+  background-color: #ff4d2d;
+  color: #ffffff;
+  border: 2px solid #111318;
+  box-shadow: 0 4px 0 #111318;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: #ff6245;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #111318;
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #111318;
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-dark {
+  background-color: #111318;
+  color: #ffffff;
+  border: 2px solid #111318;
+  box-shadow: 0 4px 0 #3f4452;
+}
+.btn-dark:hover:not(:disabled) {
+  background-color: #1f232d;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #3f4452;
+}
+.btn-dark:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3f4452;
+}
+.btn-dark:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background-color: #ffffff;
+  color: #111318;
+  border: 2px solid #111318;
+  box-shadow: 0 3px 0 #111318;
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: #fff6f3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #111318;
+}
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #111318;
+}
+
+@keyframes sonar {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-sonar {
+  animation: sonar 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7c4b8;
+  border-radius: 9999px;
+}

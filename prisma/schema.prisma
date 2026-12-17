@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  name String?
+  targetBand Float @default(7.0)
+  sessions TestSession[]
+  createdAt DateTime @default(now())
+}
+model Question {
+  id String @id @default(cuid())
+  part Int
+  topic String
+  prompt String
+  cueCardBullets String?
+  followUps String?
+  difficulty String @default("medium")
+  source String @default("forecast")
+  createdAt DateTime @default(now())
+  attempts Attempt[]
+  @@index([part, topic])
+  @@index([source])
+}
+model TestSession {
+  id String @id @default(cuid())
+  userId String?
+  user User? @relation(fields: [userId], references: [id])
+  mode String
+  status String @default("IN_PROGRESS")
+  questionSetJson String
+  overallBand Float?
+  fcBand Float?
+  lrBand Float?
+  graBand Float?
+  prBand Float?
+  summaryJson String?
+  attempts Attempt[]
+  createdAt DateTime @default(now())
+  completedAt DateTime?
+}
+model Attempt {
+  id String @id @default(cuid())
+  sessionId String
+  session TestSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId String?
+  question Question? @relation(fields: [questionId], references: [id])
+  questionIndex Int
+  part Int
+  questionText String
+  audioUrl String
+  durationSec Float
+  transcript String?
+  azureAssessmentJson String?
+  metricsJson String?
+  gradingResultJson String?
+  overallBand Float?
+  createdAt DateTime @default(now())
+  @@unique([sessionId, questionIndex])
+  @@index([sessionId])
+}
+model SavedVocab {
+  id             String   @id @default(cuid())
+  phrase         String
+  kind           String   @default("collocation")
+  topic          String
+  meaningVi      String
+  example        String?
+  part           Int?
+  sourceQuestion String?
+  mastered       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  @@index([topic])
+}
+model ReadingVocab {
+  id             String   @id @default(cuid())
+  word           String
+  pos            String   @default("adj")
+  ipa            String?
+  cefr           String   @default("C1")
+  topic          String
+  meaningVi      String
+  synonymsJson   String?
+  readingContext String?
+  mastered       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  @@index([topic, cefr])
+}

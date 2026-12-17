@@ -1,0 +1,1 @@
+import PracticeRoom from "@/components/PracticeRoom";export default async function Test({params}:{params:Promise<{sessionId:string}>}){const {sessionId}=await params;return <PracticeRoom sessionId={sessionId}/>;}

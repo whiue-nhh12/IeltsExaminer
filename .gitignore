@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+!.env.example
+prisma/dev.db
+prisma/*.db
+prisma/*.db-journal
+uploads
+*.tsbuildinfo
+pronunciation-service/.venv
+__pycache__/
+*.pyc
