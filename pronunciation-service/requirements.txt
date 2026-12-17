@@ -1,3 +1,10 @@
+# Local OpenPronounce Pronunciation Assessment Service
+# For NVIDIA GPU (CUDA 12.6), install PyTorch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# For CPU-only machines, install lightweight PyTorch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+torch>=2.0.0
 openpronounce>=1.1.0
 fastapi>=0.115.0
 uvicorn>=0.32.0
